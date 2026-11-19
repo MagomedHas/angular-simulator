@@ -23,9 +23,9 @@ import { ThemeComponent } from '../theme/theme.component';
 export class HeaderComponent {
 
 
-  protected readonly ColorMode = ColorMode;
-  protected readonly faSun = faSun;
-  protected readonly faMoon = faMoon;
+  readonly ColorMode = ColorMode;
+  readonly faSun = faSun;
+  readonly faMoon = faMoon;
 
   themeService: ThemeService = inject(ThemeService)
   companyName: InputSignal<string> = input<string>('companyName');

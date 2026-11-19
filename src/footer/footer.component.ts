@@ -11,12 +11,12 @@ import { faChevronRight } from '@fortawesome/free-solid-svg-icons';
 })
 export class FooterComponent {
 
-  protected readonly faTelegram: IconDefinition = faTelegram;
-  protected readonly faVk: IconDefinition = faVk;
-  protected readonly faSkype: IconDefinition = faSkype;
-  protected readonly faPinterest: IconDefinition = faPinterest;
-  protected readonly faChevronRight = faChevronRight;
-  protected readonly services: string[] = [
+  readonly faTelegram: IconDefinition = faTelegram;
+  readonly faVk: IconDefinition = faVk;
+  readonly faSkype: IconDefinition = faSkype;
+  readonly faPinterest: IconDefinition = faPinterest;
+  readonly faChevronRight = faChevronRight;
+  readonly services: string[] = [
     'Прогулки в горы летом',
     'Зимние походы в горы',
     'Посещение храмов в горах',
@@ -24,7 +24,7 @@ export class FooterComponent {
     'Походы в джунглях Амазонии',
     'Поездка в Африку'
   ]
-  protected readonly importants: string[] = [
+  readonly importants: string[] = [
     'Как собрать в долгий поход?',
     'Жизненно важные предметы для похода',
     'Медицинская страховка, гарантии безопасности',

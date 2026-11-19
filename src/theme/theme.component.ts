@@ -23,13 +23,13 @@ import { Theme } from '../enums/Theme';
 })
 export class ThemeComponent {
 
-  protected readonly faMoon = faMoon;
-  protected readonly ColorMode = ColorMode;
-  protected readonly faSun = faSun;
-  protected readonly Theme = Theme;
+  readonly faMoon = faMoon;
+  readonly ColorMode = ColorMode;
+  readonly faSun = faSun;
+  readonly Theme = Theme;
   themeService: ThemeService = inject(ThemeService)
 
   stateOptions: { label: string; value: Theme }[] = Object.values(Theme)
     .map( theme => ({ 'label': theme, value: theme }));
-  
+
 }

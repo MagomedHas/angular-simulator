@@ -21,6 +21,6 @@ export class MessagesComponent {
   protected displayMessagingService: DisplayMessagesService = inject(DisplayMessagesService);
   messages$: Observable<IMessage[]> = this.displayMessagingService.messages$
 
-  protected readonly faEnvelope = faEnvelope;
-  protected readonly faCircleXmark = faCircleXmark;
+  readonly faEnvelope = faEnvelope;
+  readonly faCircleXmark = faCircleXmark;
 }
