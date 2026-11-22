@@ -113,8 +113,8 @@
       > span {
         padding: 1px 6px;
         border-radius: 3px;
-        border: 1px solid #E2E8F0;
-        background-color: #F4F7F5;
+        border: 1px solid var(--border-color);
+        background-color: var(--background-color);
       }
     }
   }
