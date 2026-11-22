@@ -9,20 +9,18 @@ export class StorageService {
     localStorage.setItem(key, JSON.stringify(value))
   }
 
-  get<T>(key: string, isValid: (value: unknown) => value is T): T | null{
+  get<T>(key: string): T | null{
     const value: string | null = localStorage.getItem(key);
     if (value === null) return null;
     try {
-      const result: unknown = JSON.parse(value);
-      if (!isValid(result)) return null;
-      return result;
+      return JSON.parse(value);
     } catch {
       return null;
     }
   }
 
-  getOrSet<T>(key: string, defaultValue: T, isValid: (value: unknown) => value is T): T {
-    const existingValue = this.get<T>(key, isValid);
+  getOrSet<T>(key: string, defaultValue: T): T {
+    const existingValue = this.get<T>(key);
     if (existingValue !== null ) {
       return existingValue;
     }
