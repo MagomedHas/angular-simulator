@@ -3,7 +3,7 @@ import { AsyncPipe } from '@angular/common';
 import { faMoon, faSun } from '@fortawesome/free-regular-svg-icons';
 import { ColorMode } from '../enums/ColorMode';
 import { ThemeService } from '../services/theme.service';
-import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { FaIconComponent, IconDefinition } from '@fortawesome/angular-fontawesome';
 import { ToggleSwitch } from 'primeng/toggleswitch';
 import { FormsModule } from '@angular/forms';
 import { SelectButton } from 'primeng/selectbutton';
@@ -23,10 +23,10 @@ import { Theme } from '../enums/Theme';
 })
 export class ThemeComponent {
 
-  readonly faMoon = faMoon;
-  readonly ColorMode = ColorMode;
-  readonly faSun = faSun;
-  readonly Theme = Theme;
+  readonly faMoon: IconDefinition = faMoon;
+  readonly ColorMode: typeof ColorMode = ColorMode;
+  readonly faSun: IconDefinition = faSun;
+  readonly Theme: typeof Theme = Theme;
   themeService: ThemeService = inject(ThemeService)
 
   stateOptions: { label: string; value: Theme }[] = Object.values(Theme)

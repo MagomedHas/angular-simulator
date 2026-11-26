@@ -3,7 +3,7 @@ import { AsyncPipe, NgTemplateOutlet } from '@angular/common';
 import { Observable } from 'rxjs';
 import { IMessage } from '../interfaces/IMessage';
 import { DisplayMessagesService } from '../services/display-messages.service';
-import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { FaIconComponent, IconDefinition } from '@fortawesome/angular-fontawesome';
 import { faCircleXmark, faEnvelope } from '@fortawesome/free-regular-svg-icons';
 
 @Component({
@@ -21,6 +21,6 @@ export class MessagesComponent {
   protected displayMessagingService: DisplayMessagesService = inject(DisplayMessagesService);
   messages$: Observable<IMessage[]> = this.displayMessagingService.messages$
 
-  readonly faEnvelope = faEnvelope;
-  readonly faCircleXmark = faCircleXmark;
+  readonly faEnvelope: IconDefinition = faEnvelope;
+  readonly faCircleXmark: IconDefinition = faCircleXmark;
 }

@@ -9,7 +9,7 @@ export class StorageService {
     localStorage.setItem(key, JSON.stringify(value))
   }
 
-  get<T>(key: string): T | null{
+  get<T>(key: string): T | null {
     const value: string | null = localStorage.getItem(key);
     if (value === null) return null;
     try {
@@ -20,7 +20,7 @@ export class StorageService {
   }
 
   getOrSet<T>(key: string, defaultValue: T): T {
-    const existingValue = this.get<T>(key);
+    const existingValue: T | null  = this.get<T>(key);
     if (existingValue !== null ) {
       return existingValue;
     }

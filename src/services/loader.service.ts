@@ -7,7 +7,7 @@ import { BehaviorSubject, Observable } from 'rxjs';
 })
 export class LoaderService {
 
-  private readonly document: any = inject(DOCUMENT);
+  private readonly document: Document = inject(DOCUMENT);
   private readonly loadingSubject:  BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
 
   readonly activity: Observable<boolean> = this.loadingSubject.asObservable();
