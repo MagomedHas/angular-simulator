@@ -1,6 +1,11 @@
 <section class="users main-background-color alt">
   <div class="users__inner container">
     <h1>Список Пользователей</h1>
+    @let count = (usersLength$ | async) ?? 0;
+    <h2>
+      {{ count }}
+      {{ count | wordForm:'элемент':'элемента':'элементов' }}
+    </h2>
     <ul class="users__list">
       <li class="all_columns">
         <app-users-filter (filterChange)="filter$.next($event)" />
