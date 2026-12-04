@@ -2,7 +2,9 @@
 .user {
   padding: 35px 30px 50px;
   background-color: var(--primary-block-color);
-  border-top: 4px solid var(--border-color);
+  &:not(.animated-gradient) {
+    border-top: 4px solid var(--border-color);
+  }
   box-shadow: 0 10px 30px 0 #0000000F;
 
   display: flex;
@@ -36,7 +38,7 @@
   }
 
   &__button {
-    font-weight: 800;
+    font-weight: 600;
     font-size: 26px;
 
     margin-top: 10px;

@@ -6,6 +6,7 @@
 @use "message";
 @use "main-background-color";
 @use "vars";
+@use "animated-gradient";
 
 @use "search";
 @use "hike";
@@ -70,3 +71,4 @@ a {
   flex: 1;
   min-width: 0;
 }
+

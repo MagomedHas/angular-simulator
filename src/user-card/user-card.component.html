@@ -1,5 +1,5 @@
 
-<section class="user">
+<section appAnimatedGradient class="user">
   <hgroup class="user__hgroup">
     <h2>{{ user.name }}</h2>
     <p>{{ user.username }}</p>
@@ -20,7 +20,7 @@
       <li class="chapter__item">
         <span class="chapter__label">Телефон:</span>
         <div class="chapter__values">
-          <span>{{ user.phone }}</span>
+          <span>{{ user.phone | phoneNumberFormat: 'international' }}</span>
         </div>
       </li>
       <li class="chapter__item">
@@ -99,7 +99,7 @@
       </li>
     </ul>
   </section>
-  <button (click)="deleteUser.emit(user.id)" [id]="'delete-user-' + user.id" class="user__button">
+  <button appBoldOnHover (click)="deleteUser.emit(user.id)" [id]="'delete-user-' + user.id" class="user__button">
     Удалить пользователя
   </button>
 </section>
