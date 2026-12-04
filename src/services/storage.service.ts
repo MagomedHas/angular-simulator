@@ -19,6 +19,16 @@ export class StorageService {
     }
   }
 
+  getOrSet<T>(key: string, defaultValue: T): T {
+    const existingValue: T | null  = this.get<T>(key);
+    if (existingValue !== null ) {
+      return existingValue;
+    }
+
+    this.set(key, defaultValue);
+    return defaultValue;
+  }
+
   remove(key: string): void {
     localStorage.removeItem(key)
   }

@@ -42,7 +42,7 @@ export class UserService {
   loadUsers(): Observable<IUser[]> {
     return defer((): Observable<IUser[]> => {
 
-      const users: IUser[] | null = this.storageService.get<IUser[]>('users')
+      const users: IUser[] | null = this.storageService.get<IUser[]>('users');
       if (users !== null) {
         this.setUsers(users);
         return of(users);

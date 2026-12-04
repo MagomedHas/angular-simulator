@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { IMessage } from '../interfaces/IMessage';
 import { MessageType } from '../enums/Message';
-import { BehaviorSubject, Subscription, timer } from 'rxjs';
+import { BehaviorSubject, Observable, Subscription, timer } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -10,10 +10,10 @@ export class DisplayMessagesService {
 
   windowTime: number = 5000;
 
-  private readonly messagesSubject =
+  private readonly messagesSubject: BehaviorSubject<IMessage[]> =
     new BehaviorSubject<IMessage[]>([]);
-  readonly messages$ = this.messagesSubject.asObservable();
-  private readonly timers = new Map<number, Subscription>();
+  readonly messages$: Observable<IMessage[]> = this.messagesSubject.asObservable();
+  private readonly timers: Map<number, Subscription> = new Map<number, Subscription>();
   private nextId: number = 1;
   closeMessages(): void {
     this.messagesSubject.next([])

@@ -6,7 +6,7 @@ let uploadStatus: 'loading' | 'success' | 'error';
 let textFormat: 'uppercase' | 'lowercase' | 'capitalize';
 
 interface IUser {
-  id: any;
+  id: number;
   name: string;
   surname: string;
   age: number;
