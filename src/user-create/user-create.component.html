@@ -1,4 +1,9 @@
-<form (ngSubmit)="onSubmit()" [formGroup]="userForm" aria-labelledby="create-user-title" class="user-create">
+<form
+  (ngSubmit)="onSubmit()"
+  [formGroup]="userForm"
+  aria-labelledby="create-user-title"
+  class="user-create"
+  >
   <header class="user-create__hgroup">
     <h2 id="create-user-title">Новый пользователь</h2>
     <p>Заполните данные для создания карточки</p>
@@ -14,6 +19,7 @@
           <span aria-hidden="true" class="chapter__required">*</span>
         </label>
         <input
+          appAnimatedGradient
           autocomplete="name"
           class="chapter__input"
           formControlName="name"
@@ -31,6 +37,7 @@
           <span aria-hidden="true" class="chapter__required">*</span>
         </label>
         <input
+          appAnimatedGradient
           autocomplete="username"
           class="chapter__input"
           formControlName="username"
@@ -48,6 +55,7 @@
           <span aria-hidden="true" class="chapter__required">*</span>
         </label>
         <input
+          appAnimatedGradient
           autocomplete="email"
           class="chapter__input"
           formControlName="email"
@@ -65,6 +73,7 @@
           <span aria-hidden="true" class="chapter__required">*</span>
         </label>
         <input
+          appAnimatedGradient
           autocomplete="tel"
           class="chapter__input"
           formControlName="phone"
@@ -81,6 +90,7 @@
           Веб-сайт
         </label>
         <input
+          appAnimatedGradient
           autocomplete="url"
           class="chapter__input"
           formControlName="website"
@@ -105,6 +115,7 @@
             <span aria-hidden="true" class="chapter__required">*</span>
           </label>
           <input
+            appAnimatedGradient
             autocomplete="address-level2"
             class="chapter__input"
             formControlName="city"
@@ -122,6 +133,7 @@
             <span aria-hidden="true" class="chapter__required">*</span>
           </label>
           <input
+            appAnimatedGradient
             autocomplete="address-line1"
             class="chapter__input"
             formControlName="street"
@@ -138,6 +150,7 @@
             Квартира / офис
           </label>
           <input
+            appAnimatedGradient
             autocomplete="address-line2"
             class="chapter__input"
             formControlName="suite"
@@ -155,6 +168,7 @@
             <span aria-hidden="true" class="chapter__required">*</span>
           </label>
           <input
+            appAnimatedGradient
             autocomplete="postal-code"
             class="chapter__input"
             formControlName="zipcode"
@@ -178,6 +192,7 @@
             <span aria-hidden="true" class="chapter__required">*</span>
           </label>
           <input
+            appAnimatedGradient
             class="chapter__input"
             formControlName="lat"
             id="create-user-lat"
@@ -194,6 +209,7 @@
             <span aria-hidden="true" class="chapter__required">*</span>
           </label>
           <input
+            appAnimatedGradient
             class="chapter__input"
             formControlName="lng"
             id="create-user-lng"
@@ -217,6 +233,7 @@
           <span aria-hidden="true" class="chapter__required">*</span>
         </label>
         <input
+          appAnimatedGradient
           autocomplete="organization"
           class="chapter__input"
           formControlName="name"
@@ -228,11 +245,12 @@
           </p>
         }
       </div>
-      <div class="chapter__field">У
+      <div class="chapter__field">
         <label class="chapter__label" for="create-user-catch-phrase">
           Миссия
         </label>
         <input
+          appAnimatedGradient
           class="chapter__input"
           formControlName="catchPhrase"
           id="create-user-catch-phrase"
@@ -248,6 +266,7 @@
           Специализация
         </label>
         <input
+          appAnimatedGradient
           class="chapter__input"
           formControlName="bs"
           id="create-user-bs"
@@ -262,9 +281,11 @@
   </fieldset>
 
   <button
+    appBoldOnHover
     class="user-create__button"
     id="create-user-submit"
-    type="submit">
+    type="submit"
+  >
     Создать пользователя
   </button>
 </form>

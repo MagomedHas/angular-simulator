@@ -4,7 +4,7 @@
     @let count = (usersLength$ | async) ?? 0;
     <h2>
       {{ count }}
-      {{ count | wordForm:'элемент':'элемента':'элементов' }}
+      {{ count | wordForm:'пользователь':'пользователя':'пользователей' }}
     </h2>
     <ul class="users__list">
       <li class="all_columns">
