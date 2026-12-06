@@ -1,6 +1,6 @@
-import { Directive, HostBinding, HostListener, Input, OnChanges } from '@angular/core';
+import { Directive, HostBinding, HostListener, Input, OnChanges, Signal } from '@angular/core';
 import { IGradientConfiguration } from '../interfaces/IGradientConfiguration';
-import { map, of, Subject, switchMap, timer } from 'rxjs';
+import { map, Observable, of, Subject, switchMap, timer } from 'rxjs';
 import { toSignal } from '@angular/core/rxjs-interop';
 
 const DEFAULT_GRADIENT_CONFIGURATION: Required<IGradientConfiguration> = {
@@ -35,7 +35,7 @@ export class AnimatedGradientDirective implements OnChanges {
     this.hover$.next(false);
   }
 
-  private readonly gradientActive$ = this.hover$.pipe(
+  private readonly gradientActive$: Observable<boolean> = this.hover$.pipe(
     switchMap(isHovered =>
       isHovered
         ? timer(this.GradientConfiguration.delay ?? 1000).pipe(
@@ -45,7 +45,7 @@ export class AnimatedGradientDirective implements OnChanges {
     )
   );
 
-  private readonly gradientActive = toSignal(
+  private readonly gradientActive: Signal<boolean> = toSignal(
     this.gradientActive$,
     { initialValue: false }
   );
