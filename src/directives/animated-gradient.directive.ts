@@ -1,23 +1,22 @@
-import { Directive, HostBinding, HostListener, Input, OnChanges, Signal } from '@angular/core';
+import { Directive, HostBinding, HostListener, Input, OnChanges } from '@angular/core';
 import { IGradientConfiguration } from '../interfaces/IGradientConfiguration';
 import { map, Observable, of, Subject, switchMap, timer } from 'rxjs';
-import { toSignal } from '@angular/core/rxjs-interop';
-
-const DEFAULT_GRADIENT_CONFIGURATION: Required<IGradientConfiguration> = {
-  delay: 1000,
-  colors: ['#7c3aed', '#06b6d4'],
-  thickness: 2,
-};
 
 @Directive({
   selector: '[appAnimatedGradient]',
 })
 export class AnimatedGradientDirective implements OnChanges {
 
-  @Input() GradientConfiguration: IGradientConfiguration =  { ...DEFAULT_GRADIENT_CONFIGURATION };
+  DEFAULT_GRADIENT_CONFIGURATION: Required<IGradientConfiguration> = {
+    delay: 1000,
+    colors: ['#7c3aed', '#06b6d4'],
+    thickness: 2,
+  };
+
+  @Input() GradientConfiguration: IGradientConfiguration =  { ...this.DEFAULT_GRADIENT_CONFIGURATION };
   ngOnChanges(): void {
     this.GradientConfiguration = {
-      ...DEFAULT_GRADIENT_CONFIGURATION, ...this.GradientConfiguration,
+      ...this.DEFAULT_GRADIENT_CONFIGURATION, ...this.GradientConfiguration,
     };
   }
 
@@ -35,6 +34,10 @@ export class AnimatedGradientDirective implements OnChanges {
     this.hover$.next(false);
   }
 
+  constructor() {
+    this.gradientActive$.subscribe(isActive => this.isActive = isActive);
+  }
+
   private readonly gradientActive$: Observable<boolean> = this.hover$.pipe(
     switchMap(isHovered =>
       isHovered
@@ -45,15 +48,7 @@ export class AnimatedGradientDirective implements OnChanges {
     )
   );
 
-  private readonly gradientActive: Signal<boolean> = toSignal(
-    this.gradientActive$,
-    { initialValue: false }
-  );
-
-  @HostBinding('class.animated-gradient')
-  get isActive(): boolean {
-    return this.gradientActive();
-  }
+  @HostBinding('class.animated-gradient') isActive: boolean = false;
 
   @HostBinding('style.--gradient-thickness')
   get gradientThickness(): string {
@@ -62,7 +57,8 @@ export class AnimatedGradientDirective implements OnChanges {
 
   @HostBinding('style.--gradient-colors')
   get gradientColors(): string {
-    return this.GradientConfiguration.colors?.join(', ') ?? DEFAULT_GRADIENT_CONFIGURATION.colors.join(', ');
+    return this.GradientConfiguration.colors?.join(', ') ??
+      this.DEFAULT_GRADIENT_CONFIGURATION.colors.join(', ');
   }
 
 }

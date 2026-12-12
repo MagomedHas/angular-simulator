@@ -116,14 +116,14 @@
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
-    padding: 10px 12px;
+    padding: 9px 11px;
     border-radius: 6px;
     background-color: #F4F7F5;
     color: inherit;
     font: inherit;
     font-size: 14px;
     &:not(.animated-gradient) {
-      border: 1px solid #E2E8F0;
+      border: var(--gradient-thickness, 2px) solid #E2E8F0;
     }
     &:focus {
       border-color: var(--contrasting-font-color);
