@@ -7,10 +7,11 @@ import { UserCardComponent } from '../user-card/user-card.component';
 import { UserCreateComponent } from '../user-create/user-create.component';
 import { UsersFilterComponent } from '../users-filter/users-filter.component';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { WordFormPipe } from '../pipes/word-form.pipe';
 
 @Component({
   selector: 'app-users-page',
-  imports: [AsyncPipe, UserCardComponent, UserCreateComponent, UsersFilterComponent],
+  imports: [AsyncPipe, UserCardComponent, UserCreateComponent, UsersFilterComponent, WordFormPipe],
   templateUrl: './users-page.component.html',
   styleUrl: './users-page.component.scss',
 })
@@ -20,6 +21,9 @@ export class UsersPageComponent {
   filter$: BehaviorSubject<string> = new BehaviorSubject<string>('');
   private userService: UserService = inject(UserService);
   users$: Observable<IUser[]> = this.userService.getUsers();
+  usersLength$: Observable<number> = this.users$.pipe(
+    map(users => users.length)
+  );
   filteredUsers$: Observable<IUser[]> = combineLatest([
     this.users$,
     this.filter$,

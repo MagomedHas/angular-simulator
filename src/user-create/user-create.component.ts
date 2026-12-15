@@ -8,6 +8,8 @@ import {
   Validators
 } from '@angular/forms';
 import { IUser } from '../interfaces/IUser';
+import { AnimatedGradientDirective } from '../directives/animated-gradient.directive';
+import { BoldOnHoverDirective } from '../directives/bold-on-hover.directive';
 
 
 type ControlsOf<T> = {
@@ -21,7 +23,9 @@ type UserFormGroup = FormGroup<ControlsOf<IUser>>;
 @Component({
   selector: 'app-user-create',
   imports: [
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    AnimatedGradientDirective,
+    BoldOnHoverDirective
   ],
   templateUrl: './user-create.component.html',
   styleUrl: './user-create.component.scss',
