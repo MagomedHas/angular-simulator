@@ -51,7 +51,6 @@ export class UserService {
       return this.userApi.getUsers().pipe(
         tap((users: IUser[]) => this.setUsers(users)),
         catchError((): Observable<IUser[]> => {
-          this.messageService.showError('Не удалось загрузить пользователей');
           return of([]);
         }),
         finalize(() => this.loaderService.hideLoader()),

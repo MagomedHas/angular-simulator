@@ -42,7 +42,6 @@ export class AnimatedGradientDirective implements OnChanges {
 
   @HostListener('mouseenter')
   onMouseEnter(): void {
-    console.log('mouseenter');
     this.hover$.next(true);
   }
 
